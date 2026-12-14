@@ -1,0 +1,41 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/certificate.pdf"
+    },
+    {
+      "source": "/((?!certificate\\.pdf|favicon\\.ico).+)",
+      "destination": "/certificate.pdf"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/pdf"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Md Monir Hossain Certificate of OMP Insurance.pdf\""
+        }
+      ]
+    },
+    {
+      "source": "/((?!favicon\\.ico).+)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/pdf"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Md Monir Hossain Certificate of OMP Insurance.pdf\""
+        }
+      ]
+    }
+  ]
+}
